@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Versión de demostración: quita la línea siguiente cuando el local apruebe la web -->
+<meta name="robots" content="noindex, nofollow">
+<title>Verme Burger · Al estilo smash · Arcos de la Frontera</title>
+<meta name="description" content="Smash burgers y hamburguesas de rubia gallega dry aged en Arcos de la Frontera. Carta, alérgenos, ubicación y pedidos al 641 47 74 13.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="#inicio" class="brand" aria-label="Verme Burger, inicio">
+      <svg width="40" height="26" viewBox="0 0 40 26" aria-hidden="true"><path d="M2 13C8 3 32 3 38 13 32 23 8 23 2 13Z" fill="none" stroke="#ffc527" stroke-width="2.6"/><circle cx="20" cy="13" r="6.5" fill="#ffc527"/><path d="M15 11.5h10M15 14.5h10" stroke="#0f0d0b" stroke-width="1.6"/></svg>
+      <b>VERME</b><small>Al estilo smash</small>
+    </a>
+    <ul>
+      <li><a href="#carta">Carta</a></li>
+      <li><a href="#alergenos">Alérgenos</a></li>
+      <li><a href="#como">Cómo funciona</a></li>
+      <li><a href="#ubicacion">Dónde estamos</a></li>
+    </ul>
+    <a class="btn" href="tel:+34641477413">📞 Pedir</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Arcos de la Frontera</div>
+      <h1>Aplastada,<span>dorada y</span>sin rodeos.</h1>
+      <p class="lead">Smash burgers crujientes por fuera y jugosas por dentro, y medallones de rubia gallega dry aged madurada. Elige tu carne, pide en barra y a disfrutar.</p>
+      <div class="ctas">
+        <a class="btn" href="#carta">Ver la carta</a>
+        <button class="btn ghost" type="button" onclick="openChat()">🤖 Pregúntale a Verme Bot</button>
+      </div>
+      <div class="facts">
+        <div><b>15</b><span>burgers en carta</span></div>
+        <div><b>Smash o medallón</b><span>tú eliges la carne</span></div>
+        <div><b>20:00 – 00:00</b><span>cenas</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div id="heroBurger"></div>
+      <div class="sticker">Rubia<br>gallega<br>dry aged</div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div id="marq"></div></div>
+</header>
+
+<section id="destacadas">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Las que <em>más piden</em></h2>
+      <p>Si es tu primera vez en Verme, empieza por aquí.</p>
+    </div>
+    <div class="featured" id="featured"></div>
+  </div>
+</section>
+
+<section id="carta" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>La <em>carta</em></h2>
+      <p>Todas las burgers se pueden pedir con carne smash o medallón (salvo la Kentucky, que es de pollo). También hay entrantes y burgers fuera de carta: pregunta en barra.</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="burgers">🍔 Burgers</button>
+      <button class="tab" data-tab="entrantes">🍟 Entrantes</button>
+      <button class="tab" data-tab="postres">🍰 Postres</button>
+      <button class="tab" data-tab="bebidas">🥤 Bebidas</button>
+    </div>
+
+    <div id="pane-burgers">
+      <div class="filter" id="alergenos">
+        <div class="filter-top">
+          <b>¿Hay algo que no puedas comer? Márcalo:</b>
+          <small id="filterCount">Mostrando las 15 burgers</small>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--green)"></i>No aparece en la carta</span>
+          <span><i class="dot" style="background:var(--amber)"></i>Consultar (salsa casera o ingrediente sin detallar)</span>
+          <span><i class="dot" style="background:var(--red)"></i>Lo lleva</span>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="note">⚠️ La información de alérgenos se ha deducido de los ingredientes de la carta y es orientativa. Las salsas caseras, el pan y los fritos pueden contener otros alérgenos y en cocina se comparten plancha y freidora. <b>Si tienes una alergia, confírmalo siempre en barra antes de pedir.</b> Los precios pueden no estar actualizados.</div>
+    </div>
+
+    <div id="pane-entrantes" class="hidden"><div class="list" id="list-entrantes"></div></div>
+    <div id="pane-postres" class="hidden"><div class="list" id="list-postres"></div></div>
+    <div id="pane-bebidas" class="hidden"><div class="list" id="list-bebidas"></div></div>
+  </div>
+</section>
+
+<section class="how" id="como">
+  <div class="wrap">
+    <div class="sec-head"><h2>Cómo <em>funciona</em></h2><p>Somos un local con autoservicio: rápido y sin complicaciones.</p></div>
+    <div class="steps">
+      <div class="step"><i>01</i><h3>Elige</h3><p>Escoge tu burger y la carne: <b>smash</b> (fina, aplastada y crujiente) o <b>medallón</b> (gruesa y jugosa).</p></div>
+      <div class="step"><i>02</i><h3>Pide en barra</h3><p>Pide y paga en barra. Si tienes alguna alergia, díselo al pedir. También puedes llamar al <a href="tel:+34641477413">641 47 74 13</a> y recogerlo.</p></div>
+      <div class="step"><i>03</i><h3>A comer</h3><p>Te avisamos cuando esté lista. El local está climatizado y tiene terraza.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ubicacion">
+  <div class="wrap">
+    <div class="sec-head"><h2>Dónde <em>estamos</em></h2><p>En el centro de Arcos de la Frontera. Ven a vernos o pide por teléfono.</p></div>
+    <div class="loc">
+      <div class="info">
+        <div><h3>📍 Dirección</h3><p id="cfgAddr"></p></div>
+        <div><h3>🕗 Horario</h3><p id="cfgHours"></p><small>Puede cambiar en festivos.</small></div>
+        <div><h3>📞 Pedidos</h3><p><a href="tel:+34641477413">641 47 74 13</a></p></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn" id="cfgDirections" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn ghost" id="cfgReview" target="_blank" rel="noopener">⭐ Déjanos tu reseña</a>
+        </div>
+      </div>
+      <div class="map"><iframe id="cfgMap" title="Mapa de Verme Burger" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Verme Burger · Al estilo smash · Arcos de la Frontera</span>
+    <span>Alérgenos: confirma siempre en barra · Precios orientativos</span>
+  </div>
+</footer>
+
+<button class="fab" id="fab" type="button" aria-label="Abrir asistente"><span class="pulse"></span>¿Dudas?<span class="lg">&nbsp;Pregúntame</span></button>
+
+<div class="chat" id="chat" role="dialog" aria-label="Asistente de Verme Burger">
+  <div class="chat-h">
+    <div class="av"><svg width="24" height="16" viewBox="0 0 40 26"><path d="M2 13C8 3 32 3 38 13 32 23 8 23 2 13Z" fill="none" stroke="#0f0d0b" stroke-width="3"/><circle cx="20" cy="13" r="6.5" fill="#0f0d0b"/></svg></div>
+    <div><b>Verme Bot</b><small>● En línea · carta, precios, alérgenos, horario…</small></div>
+    <button type="button" id="closeChat" aria-label="Cerrar">×</button>
+  </div>
+  <div class="msgs" id="msgs"></div>
+  <div class="quick" id="quick"></div>
+  <form id="chatForm" autocomplete="off">
+    <input id="chatIn" placeholder="Pregúntame lo que quieras…" aria-label="Escribe tu pregunta">
+    <button type="submit" aria-label="Enviar"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 11.5 21 3l-8.5 18-2-7.5L3 11.5Z" fill="#16120c"/></svg></button>
+  </form>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/chatbot.js"></script>
+</body>
+</html>
